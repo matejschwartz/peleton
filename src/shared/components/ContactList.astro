@@ -29,7 +29,13 @@ const { business, tone = 'light', compact = false } = Astro.props;
         </span>
         <span>
           <span class="contact__label">{p.label}</span>
-          <a href={`tel:${p.tel}`}>{p.display}</a>
+          {p.outage ? (
+            <span class="contact__outage">
+              <s>{p.display}</s> {p.outage}
+            </span>
+          ) : (
+            <a href={`tel:${p.tel}`}>{p.display}</a>
+          )}
         </span>
       </li>
     ))
@@ -119,6 +125,14 @@ const { business, tone = 'light', compact = false } = Astro.props;
   .contact a:hover {
     color: var(--accent-strong);
     text-decoration: underline;
+  }
+
+  .contact__outage {
+    color: var(--muted);
+  }
+
+  .contact--dark .contact__outage {
+    color: var(--on-dark-muted);
   }
 
   .contact--dark .contact__icon {

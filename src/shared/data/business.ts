@@ -16,6 +16,8 @@ export interface Phone {
   display: string;
   tel: string;
   label: string;
+  /** Set while the line is down, e.g. "Dočasne nefunkčná" – the number is shown greyed out and not clickable */
+  outage?: string;
 }
 
 export interface Business {
@@ -37,6 +39,7 @@ export interface Business {
   geo: { lat: number; lng: number };
   /** Query used for the Google Maps embed and the "navigovať" link */
   mapQuery: string;
+  /** The first one is the main number, used by every call button, the meta description and schema.org */
   phones: Phone[];
   email: string;
   facebook?: string;
@@ -103,8 +106,9 @@ export const mototechna: Business = {
   geo: { lat: 48.731406, lng: 18.760946 },
   mapQuery: 'MOTOTECHNA - PELETON, Československej armády 1, 972 51 Handlová',
   phones: [
-    { display: '046 5475 290', tel: '+421465475290', label: 'Predajňa' },
+    // Temporary: the landline is down. Once it works again, move it back to first place and drop `outage`.
     { display: '0917 784 508', tel: '+421917784508', label: 'Mobil' },
+    { display: '046 5475 290', tel: '+421465475290', label: 'Predajňa', outage: 'Dočasne nefunkčná' },
   ],
   email: 'mototechnapeleton@gmail.com',
   facebook: 'https://www.facebook.com/SportPeleton',
